@@ -37,6 +37,10 @@ function access(fn,mutate=false){
     return value;
   });queue=task.catch(()=>{});return task;
 }
+await access(state=>{
+  const menu=state.menus.find(menu=>menu.english==='Blueberry Muffin');
+  if(menu)Object.assign(menu,{"name":"소시지빵","english":"Sausage Bread","category":"식사빵","icon":"🌭","color":"#e1bb98","description":"소시지와 치즈, 소스를 올려 구운 빵."});
+},true);
 const app=express();app.use(express.json({limit:'100kb'}));
 app.get('/api/health',async(req,res)=>{try{if(pool)await pool.query('SELECT 1');res.json({ok:true,storage:pool?'postgresql':'local'});}catch{res.status(503).json({ok:false});}});
 app.get('/api/menus',async(req,res)=>res.json(await access(d=>({menus:d.menus,options:d.options}))));
